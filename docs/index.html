@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>IRIS OUT · 玛奇玛｜4K60</title>
+<meta name="description" content="链锯人 · 玛奇玛 MAD，金泪版。4K 60 fps，时长 59 秒。">
+<meta property="og:title" content="IRIS OUT · 玛奇玛｜4K60">
+<meta property="og:image" content="https://yyysss12360.github.io/iris-out/cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' stroke='%23ff5e45' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='7' stroke='%23ff5e45' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101114;color:#f9f5ee;font-family:Arial,"Microsoft YaHei",sans-serif;display:grid;min-height:100svh;place-items:center;color-scheme:dark}
+main{width:min(92vw,1240px,calc(155svh - 180px));min-width:min(92vw,640px);padding:22px 0}
+header,footer,button,.brand,.info{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:12px}
+header{margin-bottom:16px}.brand{gap:14px;font-size:15px;letter-spacing:.12em;font-weight:bold}
+.brand svg{color:#ff6047;width:46px}
+button{border:0;color:inherit;background:none;font:inherit;cursor:pointer;justify-content:center}
+button:focus-visible{outline:3px solid #ffae83;outline-offset:4px}
+#share{padding:10px 0 10px 12px;font-size:14px;gap:8px;color:#ddd}
+#share:hover{color:#ff8068}
+section{position:relative;background:#050505;aspect-ratio:16/9;isolation:isolate;box-shadow:0 18px 55px #0005}
+video{display:block;width:100%;height:100%;position:absolute;inset:0}
+#start{position:absolute;inset:0;width:100%;height:100%;background:linear-gradient(0deg,#0004,transparent 34%)}
+#start span{display:grid;place-items:center;border:1px solid #ffffff9c;background:#0e0e13b8;border-radius:50%;width:clamp(60px,7vw,92px);aspect-ratio:1;transition:background .2s}
+#start:hover span{background:#db412d}#start svg{margin-left:6%;width:34%}
+#status{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);background:#101114ed;padding:12px 16px;font-size:14px;text-align:center;margin:0;width:max-content;max-width:92%;line-height:1.7}
+[hidden]{display:none!important}
+footer{margin-top:22px;flex-wrap:wrap}h1{font-size:clamp(32px,4vw,60px);font-weight:900;letter-spacing:-.055em;line-height:1;margin:0;font-style:italic}
+.info{gap:20px}.info span{font-size:14px;color:#ccc;letter-spacing:.07em}
+.meta{font:14px ui-monospace,monospace;color:#c9c8c7;display:flex;align-items:center;gap:16px}
+.meta b{border:1px solid #ff725b;color:#ff816a;padding:4px 7px;letter-spacing:.04em}
+aside{border-top:1px solid #ffffff20;margin-top:19px;padding-top:14px;color:#a8a7a7;font-size:13px;line-height:1.7}
+@media(max-width:650px){main{padding:20px 0}header{margin-bottom:12px}.info{gap:12px}.info span{font-size:13px}footer{margin-top:18px;gap:16px}.meta{gap:10px;font-size:13px}aside{margin-top:16px}.brand{gap:8px;font-size:14px}.brand svg{width:36px}}
+@media(orientation:landscape) and (max-height:540px){main{width:100vw;padding:0}header,footer,aside{display:none}section{margin:auto;max-width:177.77svh}}
+</style>
+<script src="vendor/hls.light.min.js" defer></script>
+<script src="watch.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 86 45" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 24Q37-6 84 21Q43 50 2 24Z"/><circle cx="43" cy="22" r="14"/><circle cx="43" cy="22" r="8"/><circle cx="43" cy="22" r="2"/></svg>链锯人 ／ 玛奇玛</div>
+<button id="share"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 16V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg><span>分享</span></button>
+</header>
+<section>
+<video playsinline preload="none" poster="cover.jpg" aria-label="IRIS OUT 玛奇玛 4K60"></video>
+<button id="start" aria-label="播放 4K 正片"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 2L30 16 5 30Z" fill="currentColor"/></svg></span></button>
+<p id="status" role="status" hidden></p>
+</section>
+<footer>
+<div class="info"><h1>IRIS OUT</h1><span>米津玄師</span></div>
+<div class="meta"><b>4K 60FPS</b><span>00:59</span></div>
+</footer>
+<aside>含快速切镜与闪光画面。全片约 209 MB，建议使用 Wi-Fi 观看。</aside>
+</main>
+</body>
+</html>
