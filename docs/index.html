@@ -35,8 +35,8 @@ aside{border-top:1px solid #ffffff20;margin-top:19px;padding-top:14px;color:#a8a
 @media(max-width:650px){main{padding:20px 0}header{margin-bottom:12px}.info{gap:12px}.info span{font-size:13px}footer{margin-top:18px;gap:16px}.meta{gap:10px;font-size:13px}aside{margin-top:16px}.brand{gap:8px;font-size:14px}.brand svg{width:36px}}
 @media(orientation:landscape) and (max-height:540px){main{width:100vw;padding:0}header,footer,aside{display:none}section{margin:auto;max-width:177.77svh}}
 </style>
-<script src="vendor/hls.light.min.js" defer></script>
-<script src="watch.js?v=2" defer></script>
+<style>aside{display:flex;gap:12px;align-items:center;flex-wrap:wrap}aside span{flex:1;min-width:190px}aside button,aside a{font-size:14px;color:#ff907d;text-decoration:none;line-height:2;padding:2px 0}aside button:disabled{color:#bbb;cursor:default}</style>
+<script src="watch.js?v=3" defer></script>
 </head>
 <body>
 <main>
@@ -45,7 +45,7 @@ aside{border-top:1px solid #ffffff20;margin-top:19px;padding-top:14px;color:#a8a
 <button id="share"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><path d="M12 16V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg><span>分享</span></button>
 </header>
 <section>
-<video playsinline preload="none" poster="cover.jpg" aria-label="IRIS OUT 玛奇玛 4K60"></video>
+<video playsinline preload="auto" src="iris-4k.mp4" poster="cover.jpg" aria-label="IRIS OUT 玛奇玛 4K60"></video>
 <button id="start" aria-label="播放 4K 正片"><span><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 2L30 16 5 30Z" fill="currentColor"/></svg></span></button>
 <p id="status" role="status" hidden></p>
 </section>
@@ -53,7 +53,7 @@ aside{border-top:1px solid #ffffff20;margin-top:19px;padding-top:14px;color:#a8a
 <div class="info"><h1>IRIS OUT</h1><span>米津玄師</span></div>
 <div class="meta"><b>4K 60FPS</b><span>00:59</span></div>
 </footer>
-<aside>含快速切镜与闪光画面。全片约 209 MB，建议使用 Wi-Fi 观看。</aside>
+<aside><span>含快速切镜与闪光。全片约 209 MB，网络慢时可先预载。</span><button id="buffer">预载全片</button><a href="https://iris-out-ink-7k39mx.groovy-ray-4415.chatgpt.site/">切换线路</a></aside>
 </main>
 </body>
 </html>
