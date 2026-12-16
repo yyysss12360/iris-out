@@ -26,7 +26,29 @@ start.onclick = () => {
   if (video.canPlayType('application/vnd.apple.mpegurl')) {
     video.src = stream;
   } else if (window.Hls?.isSupported()) {
-    hls = new Hls({maxBufferLength: 10, backBufferLength: 8});
+    hls = new Hls({
+      maxBufferLength: 18,
+      backBufferLength: 8,
+      fragLoadPolicy: {
+        default: {
+          ...Hls.DefaultConfig.fragLoadPolicy.default,
+          maxTimeToFirstByteMs: 60000,
+          maxLoadTimeMs: 180000
+        }
+      }
+    });
+    let progressTimer;
+    hls.on(Hls.Events.FRAG_LOADING, (_, {frag}) => {
+      clearInterval(progressTimer);
+      progressTimer = setInterval(() => {
+        const {loaded, total} = frag.stats;
+        if (total && !video.paused && video.readyState < 3 && !failed) {
+          show('正在缓冲 4K · ' + Math.floor(100 * loaded / total) + '%');
+        }
+      }, 400);
+    });
+    hls.on(Hls.Events.FRAG_LOADED, () => clearInterval(progressTimer));
+    hls.on(Hls.Events.DESTROYING, () => clearInterval(progressTimer));
     hls.on(Hls.Events.ERROR, (_, data) => { if (data.fatal) fail(); });
     hls.loadSource(stream);
     hls.attachMedia(video);
