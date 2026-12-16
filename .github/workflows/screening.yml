@@ -1,0 +1,41 @@
+name: Publish 4K screening
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Package original streams for progressive playback
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y ffmpeg
+          fi
+          input=docs/media/2160/index.m3u8
+          output=docs/iris-4k.mp4
+          ffmpeg -v error -allowed_extensions ALL -i "$input" -map 0:v:0 -map 0:a:0 -c copy -movflags +faststart "$output"
+          ffmpeg -v error -i "$output" -map 0 -c copy -f streamhash -hash sha256 - > streams.txt
+          grep -F 'f947f86c742af81b3dfaf3b8430d5ded8fe01f7b98e96bb7e23fced3cf57005f' streams.txt
+          grep -F '2f8506d8f40b7012bcf83dda485b6426a23242123b57c6cb5144b42104674d74' streams.txt
+          sha256sum "$output"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
+        id: deploy
